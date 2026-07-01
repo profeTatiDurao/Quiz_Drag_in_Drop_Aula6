@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz - Drag and Drop Bugs TaskFlow</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #2b2b3d;
+            padding: 30px;
+            width: 760px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #a5b4fc;
+        }
+
+        .subtitulo {
+            font-size: 0.95rem;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+
+        .pergunta {
+            text-align: left;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-left: 3px solid #a5b4fc;
+            background-color: #242436;
+            border-radius: 6px;
+        }
+
+        .pergunta p {
+            font-weight: bold;
+        }
+
+        code {
+            color: #a5b4fc;
+            background-color: #1e1e2f;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #a5b4fc;
+            color: #1e1e2f;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #818cf8;
+            transform: translateY(-2px);
+        }
+
+        #resultado {
+            font-weight: bold;
+            margin-top: 20px;
+            color: #a5b4fc;
+        }
+
+        #linkRespostas {
+            margin-top: 15px;
+            word-break: break-all;
+        }
+
+        #linkRespostas a {
+            color: #a5b4fc;
+            font-weight: bold;
+        }
+
+        .correto {
+            color: #00ff7f;
+            font-weight: bold;
+        }
+
+        .errado {
+            color: #ff4040;
+            font-weight: bold;
+        }
+
+        .neutro {
+            color: #ffd166;
+            font-weight: bold;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Quiz - Drag and Drop Bugs TaskFlow</h1>
+
+        <p class="subtitulo">
+            Responda às perguntas sobre os principais bugs encontrados no Mini Kanban: formulário, classes CSS, IDs duplicados, prioridade colorida, tags e arrastar cards.
+        </p>
+
+        <form id="quizForm">
+
+            <div class="pergunta" id="q1box">
+                <p>1) Observe o trecho abaixo:</p>
+                <p><code>const formulario = document.getElementById|("formulario")</code></p>
+                <p>Por que esse código impede o botão “Nova Tarefa” de abrir o formulário?</p>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    Porque o JavaScript não aceita variáveis chamadas <code>formulario</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    Porque o símbolo <code>|</code> está no lugar errado e quebra a leitura do comando
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    Porque o botão precisa obrigatoriamente usar <code>addEventListener</code> em vez de <code>onclick</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="d">
+                    Porque o formulário deveria ter a classe <code>task</code>
+                </label>
+            </div>
+
+            <div class="pergunta" id="q2box">
+                <p>2) Qual é a forma correta de pegar o formulário pelo ID no JavaScript?</p>
+
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    <code>const formulario = document.querySelectorAll("formulario")</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    <code>const formulario = document.getElementByClass("formulario")</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="c">
+                    <code>const formulario = document.getElementById("formulario")</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q2" value="d">
+                    <code>const formulario = document.createElement("formulario")</code>
+                </label>
+            </div>
+
+            <div class="pergunta" id="q3box">
+                <p>3) No HTML, estava escrito:</p>
+                <p><code>&lt;span class="bagde fazer" id="fazerCount"&gt;0&lt;/span&gt;</code></p>
+                <p>Mas no CSS existia:</p>
+                <p><code>.badge { ... }</code></p>
+                <p>Qual problema isso causa?</p>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    O JavaScript para de criar cards automaticamente
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    O CSS não aplica o estilo porque a classe no HTML está escrita diferente da classe no CSS
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    O navegador muda o nome da classe sozinho para <code>badge</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="d">
+                    O elemento <code>span</code> deixa de funcionar dentro do header
+                </label>
+            </div>
+
+            <div class="pergunta" id="q4box">
+                <p>4) Antes, duas colunas estavam com o mesmo ID:</p>
+                <p><code>&lt;div class="column" id="done"&gt;</code></p>
+                <p><code>&lt;div class="column" id="done"&gt;</code></p>
+                <p>Por que isso é uma má prática?</p>
+
+                <label>
+                    <input type="radio" name="q4" value="a">
+                    Porque cada <code>id</code> deve ser único na página, para evitar conflito ao selecionar elementos
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="b">
+                    Porque uma página HTML só pode ter uma única <code>div</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="c">
+                    Porque a classe <code>column</code> só funciona se o ID também se chamar <code>column</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q4" value="d">
+                    Porque o CSS não permite usar nomes em inglês nos IDs
+                </label>
+            </div>
+
+            <div class="pergunta" id="q5box">
+                <p>5) Depois da correção, as colunas ficaram assim:</p>
+                <p><code>id="todo"</code>, <code>id="doing"</code> e <code>id="done"</code></p>
+                <p>Por que o drag and drop continuou funcionando mesmo após trocar o ID da coluna do meio?</p>
+
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    Porque o JavaScript seleciona as colunas pela classe <code>.column</code>, não pelo ID <code>doing</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    Porque o navegador ignora completamente todos os IDs
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    Porque o evento <code>drop</code> só funciona em elementos com ID <code>done</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="d">
+                    Porque a coluna do meio não participa do sistema de arrastar cards
+                </label>
+            </div>
+
+            <div class="pergunta" id="q6box">
+                <p>6) Observe o trecho usado para selecionar as colunas:</p>
+                <p><code>const columns = document.querySelectorAll(".column")</code></p>
+                <p>O que esse comando faz?</p>
+
+                <label>
+                    <input type="radio" name="q6" value="a">
+                    Seleciona apenas a primeira coluna com ID <code>todo</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q6" value="b">
+                    Cria uma nova coluna automaticamente no quadro
+                </label>
+
+                <label>
+                    <input type="radio" name="q6" value="c">
+                    Seleciona todos os elementos que possuem a classe <code>column</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q6" value="d">
+                    Remove a classe <code>column</code> de todos os cards
+                </label>
+            </div>
+
+            <div class="pergunta" id="q7box">
+                <p>7) No card, a prioridade estava assim:</p>
+                <p><code>&lt;span class="priority"&gt;${prioridade.value.toUpperCase()}&lt;/span&gt;</code></p>
+                <p>Por que a cor da prioridade não mudava?</p>
+
+                <label>
+                    <input type="radio" name="q7" value="a">
+                    Porque o texto estava em letras maiúsculas
+                </label>
+
+                <label>
+                    <input type="radio" name="q7" value="b">
+                    Porque o elemento recebia apenas a classe <code>priority</code>, mas não recebia as classes <code>alta</code>, <code>media</code> ou <code>baixa</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q7" value="c">
+                    Porque <code>span</code> não pode receber cor de fundo
+                </label>
+
+                <label>
+                    <input type="radio" name="q7" value="d">
+                    Porque o CSS só funciona em elementos criados diretamente no HTML
+                </label>
+            </div>
+
+            <div class="pergunta" id="q8box">
+                <p>8) Qual é a correção adequada para aplicar a cor da prioridade no card?</p>
+
+                <label>
+                    <input type="radio" name="q8" value="a">
+                    <code>&lt;span class="priority ${prioridade.value}"&gt;${prioridade.value.toUpperCase()}&lt;/span&gt;</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q8" value="b">
+                    <code>&lt;span id="priority"&gt;${prioridade.value}&lt;/span&gt;</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q8" value="c">
+                    <code>&lt;span class="alta media baixa"&gt;${prioridade.value}&lt;/span&gt;</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q8" value="d">
+                    <code>&lt;span style="priority"&gt;${prioridade.value}&lt;/span&gt;</code>
+                </label>
+            </div>
+
+            <div class="pergunta" id="q9box">
+                <p>9) Observe o erro abaixo:</p>
+                <p><code>tagsHTML += `&lt;span class="tag&gt; ${tag}&lt;/span&gt;`</code></p>
+                <p>O que está errado nesse trecho?</p>
+
+                <label>
+                    <input type="radio" name="q9" value="a">
+                    A classe <code>tag</code> está sem as aspas finais antes do fechamento da tag
+                </label>
+
+                <label>
+                    <input type="radio" name="q9" value="b">
+                    Não é permitido usar template string com HTML
+                </label>
+
+                <label>
+                    <input type="radio" name="q9" value="c">
+                    A variável <code>tag</code> deveria ser escrita obrigatoriamente em maiúsculo
+                </label>
+
+                <label>
+                    <input type="radio" name="q9" value="d">
+                    O comando <code>forEach</code> não pode criar elementos visuais
+                </label>
+            </div>
+
+            <div class="pergunta" id="q10box">
+                <p>10) Qual alternativa mostra a correção correta para criar a tag visual no card?</p>
+
+                <label>
+                    <input type="radio" name="q10" value="a">
+                    <code>tagsHTML += `&lt;span class="tag"&gt; ${tag}&lt;/span&gt;`</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q10" value="b">
+                    <code>tagsHTML += `&lt;span class=tag&gt; ${tag}`</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q10" value="c">
+                    <code>tagsHTML = document.querySelector(".tag")</code>
+                </label>
+
+                <label>
+                    <input type="radio" name="q10" value="d">
+                    <code>tagsHTML += `&lt;tag&gt; ${tag}&lt;/tag&gt;`</code>
+                </label>
+            </div>
+
+            <button type="button" onclick="corrigir()">Enviar Respostas</button>
+
+        </form>
+
+        <p id="resultado"></p>
+
+        <p id="linkRespostas"></p>
+
+    </div>
+
+    <script>
+        function corrigir() {
+            const respostasCorretas = {
+                q1: "b",
+                q2: "c",
+                q3: "b",
+                q4: "a",
+                q5: "a",
+                q6: "c",
+                q7: "b",
+                q8: "a",
+                q9: "a",
+                q10: "a"
+            };
+
+            let pontos = 0;
+            const total = Object.keys(respostasCorretas).length;
+            const form = document.getElementById("quizForm");
+
+            let params = [];
+
+            for (const q in respostasCorretas) {
+                const box = document.getElementById(q + "box");
+
+                const antigo = box.querySelector(".feedback");
+                if (antigo) antigo.remove();
+
+                const marcado = form.querySelector(`input[name="${q}"]:checked`);
+
+                const respostaAluno = marcado ? marcado.value : "nao_respondeu";
+
+                const acertou = respostaAluno === respostasCorretas[q];
+
+                if (acertou) {
+                    pontos++;
+                }
+
+                params.push(`${q}=${respostaAluno}`);
+                params.push(`${q}_status=${acertou ? "correto" : "errado"}`);
+
+                const feedback = document.createElement("p");
+                feedback.classList.add("feedback");
+
+                if (respostaAluno === "nao_respondeu") {
+                    feedback.textContent = "⚠️ Você não marcou nenhuma alternativa.";
+                    feedback.classList.add("neutro");
+                } else if (acertou) {
+                    feedback.textContent = "✅ Correto!";
+                    feedback.classList.add("correto");
+                } else {
+                    let respostaCorretaTexto = "";
+
+                    const inputs = box.querySelectorAll("label input");
+
+                    inputs.forEach(input => {
+                        if (input.value === respostasCorretas[q]) {
+                            respostaCorretaTexto = input.parentNode.textContent.trim();
+                        }
+                    });
+
+                    feedback.textContent = `❌ Errado. A resposta correta é: ${respostaCorretaTexto}`;
+                    feedback.classList.add("errado");
+                }
+
+                box.appendChild(feedback);
+            }
+
+            document.getElementById("resultado").textContent =
+                `Você acertou ${pontos} de ${total} questões.`;
+
+            params.push(`pontos=${pontos}`);
+            params.push(`total=${total}`);
+
+            const urlBase = window.location.origin + window.location.pathname;
+            const link = urlBase + "?" + params.join("&");
+
+            document.getElementById("linkRespostas").innerHTML =
+                `🔗 Link com respostas e status:<br><a href="${link}" target="_blank">${link}</a>`;
+        }
+    </script>
+
+</body>
+
+</html>
